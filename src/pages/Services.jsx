@@ -1,41 +1,62 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { HardHat, Home, Building2, PaintBucket, Wrench, Ruler } from 'lucide-react';
 
 const Services = () => {
-  return (
-    <div className="flex flex-col w-full">
-      <section className="relative w-full px-6 py-20 lg:py-32 flex flex-col items-center justify-center overflow-hidden bg-[#FDFBF7]">
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 mb-8">
-            <span className="text-xs font-bold text-[#B87333] tracking-widest uppercase">Services</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C1F11] leading-[1.1] mb-6 font-serif">
-            Elite Execution
-          </h1>
-          
-          <p className="text-[#5C4D3C] text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-sans">
-            From civil modifications to high-end bespoke finishes.
-          </p>
-          
-          <button className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2C1F11] text-white font-bold text-lg hover:bg-[#D4AF37] hover:text-[#2C1F11] transition-all shadow-xl shadow-[#2C1F11]/10">
-            Learn More <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
+  const services = [
+    {
+      icon: Home,
+      title: 'Residential Interiors',
+      desc: 'Complete turnkey solutions for luxury villas and apartments, including custom modular kitchens, wardrobes, and high-end finishes.'
+    },
+    {
+      icon: Building2,
+      title: 'Commercial Fit-outs',
+      desc: 'End-to-end execution for offices, retail stores, and hospitality venues, focusing on ergonomics, brand identity, and fast-track delivery.'
+    },
+    {
+      icon: HardHat,
+      title: 'Civil Execution',
+      desc: 'Structural modifications, masonry, waterproofing, and foundational interior work managed by expert civil engineers.'
+    },
+    {
+      icon: Wrench,
+      title: 'MEP Services',
+      desc: 'Integrated Mechanical, Electrical, and Plumbing services ensuring safety, compliance, and flawless functionality.'
+    },
+    {
+      icon: Ruler,
+      title: 'Custom Millwork',
+      desc: 'Bespoke furniture, panelling, and carpentry crafted in our dedicated workshops to exact specifications.'
+    },
+    {
+      icon: PaintBucket,
+      title: 'Finishing & Decor',
+      desc: 'Premium painting, wallpaper installation, flooring, false ceilings, and final touches that define luxury.'
+    }
+  ];
 
-      <section className="w-full px-6 py-24 bg-white border-y border-[#D4AF37]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex flex-col p-8 rounded-3xl bg-[#FDFBF7] border border-[#D4AF37]/20 hover:shadow-lg transition-shadow">
-                <h3 className="text-2xl font-bold text-[#2C1F11] mb-3 font-serif">Feature {item}</h3>
-                <p className="text-[#5C4D3C] leading-relaxed font-sans">A mobile-first approach to delivering high-end, premium golden-themed experiences across all viewports.</p>
+  return (
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2C1F11] font-sans">
+      <div className="pt-24 pb-16 px-6 text-center max-w-3xl mx-auto space-y-6">
+        <h1 className="text-4xl md:text-5xl font-serif text-[#5C4D3C]">Our Services</h1>
+        <p className="text-lg text-[#2C1F11]/80">
+          As a comprehensive turnkey contractor, we manage every aspect of your interior project, eliminating the hassle of dealing with multiple vendors.
+        </p>
+      </div>
+
+      <div className="px-6 pb-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((svc, i) => (
+            <div key={i} className="bg-white p-8 rounded-xl shadow-sm border border-[#E8DCC4] hover:shadow-md transition-shadow group">
+              <div className="w-12 h-12 bg-[#F5F0E6] rounded-full flex items-center justify-center mb-6 group-hover:bg-[#8B7355] transition-colors">
+                <svc.icon className="w-6 h-6 text-[#8B7355] group-hover:text-white transition-colors" />
               </div>
-            ))}
-          </div>
+              <h3 className="text-xl font-serif text-[#5C4D3C] mb-3">{svc.title}</h3>
+              <p className="text-[#2C1F11]/70 leading-relaxed">{svc.desc}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 };

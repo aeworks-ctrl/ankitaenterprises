@@ -1,41 +1,45 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 const Faq = () => {
-  return (
-    <div className="flex flex-col w-full">
-      <section className="relative w-full px-6 py-20 lg:py-32 flex flex-col items-center justify-center overflow-hidden bg-[#FDFBF7]">
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 mb-8">
-            <span className="text-xs font-bold text-[#B87333] tracking-widest uppercase">Faq</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C1F11] leading-[1.1] mb-6 font-serif">
-            Questions Answered
-          </h1>
-          
-          <p className="text-[#5C4D3C] text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-sans">
-            Everything you need to know about our end-to-end process.
-          </p>
-          
-          <button className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2C1F11] text-white font-bold text-lg hover:bg-[#D4AF37] hover:text-[#2C1F11] transition-all shadow-xl shadow-[#2C1F11]/10">
-            Learn More <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
+  const faqs = [
+    {
+      q: 'What does "Turnkey Interior Contracting" mean?',
+      a: 'Turnkey means we handle everything from the bare shell to the final ready-to-move-in state. This includes civil work, MEP, flooring, false ceilings, painting, custom furniture, and final cleaning. You only deal with one point of contact.'
+    },
+    {
+      q: 'Do you provide design services or just execution?',
+      a: 'While our core strength is flawless execution, we work closely with leading architects and designers. If you do not have a designer, we have an in-house design team to provide a complete design-and-build solution.'
+    },
+    {
+      q: 'How do you ensure project timelines are met?',
+      a: 'We use advanced project management tools and maintain strict schedules. Because all teams (civil, electrical, carpentry) work under our direct supervision, we eliminate the common delays caused by vendor coordination.'
+    },
+    {
+      q: 'What kind of warranties do you offer?',
+      a: 'We provide a comprehensive 1-year snag warranty on all our execution work, and pass on standard manufacturer warranties (often 5-10 years) for materials like plywood, hardware, and electrical fittings.'
+    }
+  ];
 
-      <section className="w-full px-6 py-24 bg-white border-y border-[#D4AF37]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex flex-col p-8 rounded-3xl bg-[#FDFBF7] border border-[#D4AF37]/20 hover:shadow-lg transition-shadow">
-                <h3 className="text-2xl font-bold text-[#2C1F11] mb-3 font-serif">Feature {item}</h3>
-                <p className="text-[#5C4D3C] leading-relaxed font-sans">A mobile-first approach to delivering high-end, premium golden-themed experiences across all viewports.</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+  return (
+    <div className="min-h-screen bg-white text-[#2C1F11] font-sans">
+      <div className="pt-24 pb-16 px-6 text-center max-w-3xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-serif text-[#5C4D3C] mb-6">Frequently Asked Questions</h1>
+      </div>
+
+      <div className="px-6 pb-24 max-w-3xl mx-auto space-y-4">
+        {faqs.map((faq, i) => (
+          <details key={i} className="group bg-[#FDFBF7] border border-[#E8DCC4] rounded-xl overflow-hidden">
+            <summary className="flex justify-between items-center font-serif text-lg text-[#5C4D3C] p-6 cursor-pointer marker:content-none">
+              {faq.q}
+              <Plus className="w-5 h-5 text-[#8B7355] group-open:rotate-45 transition-transform" />
+            </summary>
+            <div className="px-6 pb-6 text-[#2C1F11]/80 leading-relaxed border-t border-[#E8DCC4]/50 pt-4">
+              {faq.a}
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   );
 };

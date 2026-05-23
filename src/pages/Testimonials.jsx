@@ -1,41 +1,51 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 
 const Testimonials = () => {
-  return (
-    <div className="flex flex-col w-full">
-      <section className="relative w-full px-6 py-20 lg:py-32 flex flex-col items-center justify-center overflow-hidden bg-[#FDFBF7]">
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 mb-8">
-            <span className="text-xs font-bold text-[#B87333] tracking-widest uppercase">Testimonials</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C1F11] leading-[1.1] mb-6 font-serif">
-            Client Voices
-          </h1>
-          
-          <p className="text-[#5C4D3C] text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-sans">
-            Hear from our exclusive clientele about our flawless turnkey execution.
-          </p>
-          
-          <button className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2C1F11] text-white font-bold text-lg hover:bg-[#D4AF37] hover:text-[#2C1F11] transition-all shadow-xl shadow-[#2C1F11]/10">
-            Learn More <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
+  const reviews = [
+    {
+      name: 'Rajesh Sharma',
+      role: 'Homeowner',
+      text: 'The turnkey execution for our 4BHK villa was flawless. They managed everything from civil changes to the final polish. Delivered exactly on schedule.'
+    },
+    {
+      name: 'Priya Desai',
+      role: 'Corporate Director',
+      text: 'Executing our 10,000 sq ft office space was a massive challenge. Their team handled the MEP and interiors seamlessly without disrupting our operations.'
+    },
+    {
+      name: 'Amit Patel',
+      role: 'Restaurant Owner',
+      text: 'Their attention to detail in the custom millwork and finishing is unmatched. Highly recommend them for premium commercial fit-outs.'
+    }
+  ];
 
-      <section className="w-full px-6 py-24 bg-white border-y border-[#D4AF37]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex flex-col p-8 rounded-3xl bg-[#FDFBF7] border border-[#D4AF37]/20 hover:shadow-lg transition-shadow">
-                <h3 className="text-2xl font-bold text-[#2C1F11] mb-3 font-serif">Feature {item}</h3>
-                <p className="text-[#5C4D3C] leading-relaxed font-sans">A mobile-first approach to delivering high-end, premium golden-themed experiences across all viewports.</p>
+  return (
+    <div className="min-h-screen bg-white text-[#2C1F11] font-sans">
+      <div className="pt-24 pb-16 px-6 text-center max-w-3xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-serif text-[#5C4D3C] mb-6">Client Testimonials</h1>
+        <p className="text-lg text-[#2C1F11]/80">
+          Don't just take our word for it. Hear what our clients have to say about our execution and delivery.
+        </p>
+      </div>
+
+      <div className="px-6 pb-24 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {reviews.map((review, i) => (
+            <div key={i} className="bg-[#FDFBF7] p-8 rounded-xl border border-[#E8DCC4] relative">
+              <Quote className="absolute top-6 right-6 w-10 h-10 text-[#E8DCC4] opacity-50" />
+              <div className="flex gap-1 mb-6">
+                {[1,2,3,4,5].map(star => <Star key={star} className="w-5 h-5 fill-[#8B7355] text-[#8B7355]" />)}
               </div>
-            ))}
-          </div>
+              <p className="text-[#2C1F11]/80 leading-relaxed mb-8 italic">"{review.text}"</p>
+              <div>
+                <div className="font-serif text-[#5C4D3C] text-lg">{review.name}</div>
+                <div className="text-sm text-[#2C1F11]/60">{review.role}</div>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
     </div>
   );
 };

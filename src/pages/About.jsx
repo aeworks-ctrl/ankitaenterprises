@@ -1,41 +1,56 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ShieldCheck, Users, Target, Award } from 'lucide-react';
 
 const About = () => {
   return (
-    <div className="flex flex-col w-full">
-      <section className="relative w-full px-6 py-20 lg:py-32 flex flex-col items-center justify-center overflow-hidden bg-[#FDFBF7]">
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 mb-8">
-            <span className="text-xs font-bold text-[#B87333] tracking-widest uppercase">About</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C1F11] leading-[1.1] mb-6 font-serif">
-            Our Heritage
-          </h1>
-          
-          <p className="text-[#5C4D3C] text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-sans">
-            Building Grade-A interior experiences with uncompromising quality.
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2C1F11] font-sans">
+      <div className="pt-24 pb-12 px-6">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <h1 className="text-4xl md:text-5xl font-serif text-[#5C4D3C]">About Us</h1>
+          <p className="text-lg md:text-xl text-[#2C1F11]/80 leading-relaxed">
+            We are a premier turnkey interior contracting firm, dedicated to transforming raw spaces into breathtaking realities. With years of expertise in civil execution, design integration, and flawless delivery, we bring your vision to life.
           </p>
-          
-          <button className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2C1F11] text-white font-bold text-lg hover:bg-[#D4AF37] hover:text-[#2C1F11] transition-all shadow-xl shadow-[#2C1F11]/10">
-            Learn More <ArrowRight className="w-5 h-5" />
-          </button>
         </div>
-      </section>
+      </div>
 
-      <section className="w-full px-6 py-24 bg-white border-y border-[#D4AF37]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex flex-col p-8 rounded-3xl bg-[#FDFBF7] border border-[#D4AF37]/20 hover:shadow-lg transition-shadow">
-                <h3 className="text-2xl font-bold text-[#2C1F11] mb-3 font-serif">Feature {item}</h3>
-                <p className="text-[#5C4D3C] leading-relaxed font-sans">A mobile-first approach to delivering high-end, premium golden-themed experiences across all viewports.</p>
-              </div>
-            ))}
+      <div className="px-6 py-12 bg-white">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+          <div className="flex-1 space-y-6">
+            <h2 className="text-3xl font-serif text-[#5C4D3C]">Our Philosophy</h2>
+            <p className="text-[#2C1F11]/80 leading-relaxed">
+              Interior contracting is more than just construction; it's about precision, material knowledge, and timeline management. As turnkey contractors, we handle everything from civil changes and MEP (Mechanical, Electrical, Plumbing) to the final coat of paint and custom millwork.
+            </p>
+            <ul className="space-y-4 pt-4">
+              {[
+                'Single point of contact for the entire project',
+                'Uncompromising quality in materials and craftsmanship',
+                'Strict adherence to timelines and budgets'
+              ].map((item, i) => (
+                <li key={i} className="flex items-center gap-3">
+                  <ShieldCheck className="w-5 h-5 text-[#8B7355]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex-1 w-full bg-[#F5F0E6] p-8 rounded-xl shadow-sm border border-[#E8DCC4]">
+            <div className="grid grid-cols-2 gap-6">
+              {[
+                { icon: Users, label: 'Expert Team', value: '50+' },
+                { icon: Target, label: 'Projects', value: '200+' },
+                { icon: Award, label: 'Years Exp.', value: '15+' },
+                { icon: ShieldCheck, label: 'Guarantee', value: '100%' }
+              ].map((stat, i) => (
+                <div key={i} className="text-center p-4">
+                  <stat.icon className="w-8 h-8 mx-auto mb-3 text-[#8B7355]" />
+                  <div className="text-2xl font-serif text-[#5C4D3C]">{stat.value}</div>
+                  <div className="text-sm text-[#2C1F11]/70">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 };

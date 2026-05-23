@@ -1,41 +1,75 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Send } from 'lucide-react';
 
 const Contact = () => {
   return (
-    <div className="flex flex-col w-full">
-      <section className="relative w-full px-6 py-20 lg:py-32 flex flex-col items-center justify-center overflow-hidden bg-[#FDFBF7]">
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 mb-8">
-            <span className="text-xs font-bold text-[#B87333] tracking-widest uppercase">Contact</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C1F11] leading-[1.1] mb-6 font-serif">
-            Let's Connect
-          </h1>
-          
-          <p className="text-[#5C4D3C] text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-sans">
-            Ready to elevate your space? Get in touch with our team today.
-          </p>
-          
-          <button className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2C1F11] text-white font-bold text-lg hover:bg-[#D4AF37] hover:text-[#2C1F11] transition-all shadow-xl shadow-[#2C1F11]/10">
-            Learn More <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2C1F11] font-sans">
+      <div className="pt-24 pb-16 px-6 text-center max-w-3xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-serif text-[#5C4D3C] mb-6">Start Your Project</h1>
+        <p className="text-lg text-[#2C1F11]/80">
+          Ready to begin? Contact us for site evaluations, estimates, and execution timelines.
+        </p>
+      </div>
 
-      <section className="w-full px-6 py-24 bg-white border-y border-[#D4AF37]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex flex-col p-8 rounded-3xl bg-[#FDFBF7] border border-[#D4AF37]/20 hover:shadow-lg transition-shadow">
-                <h3 className="text-2xl font-bold text-[#2C1F11] mb-3 font-serif">Feature {item}</h3>
-                <p className="text-[#5C4D3C] leading-relaxed font-sans">A mobile-first approach to delivering high-end, premium golden-themed experiences across all viewports.</p>
+      <div className="px-6 pb-24 max-w-6xl mx-auto">
+        <div className="bg-white rounded-2xl shadow-sm border border-[#E8DCC4] overflow-hidden flex flex-col md:flex-row">
+          
+          {/* Contact Info */}
+          <div className="bg-[#5C4D3C] text-[#FDFBF7] p-10 md:w-1/3 flex flex-col justify-between">
+            <div>
+              <h3 className="text-2xl font-serif mb-8 text-[#E8DCC4]">Contact Details</h3>
+              <div className="space-y-6">
+                <div className="flex items-start gap-4">
+                  <MapPin className="w-6 h-6 text-[#8B7355] shrink-0 mt-1" />
+                  <p className="leading-relaxed">123 Contractor Lane,<br/>Industrial Estate,<br/>Mumbai, India 400001</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <Phone className="w-6 h-6 text-[#8B7355] shrink-0" />
+                  <p>+91 98765 43210</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <Mail className="w-6 h-6 text-[#8B7355] shrink-0" />
+                  <p>projects@ankitaenterprises.com</p>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
+
+          {/* Form */}
+          <div className="p-10 md:w-2/3">
+            <h3 className="text-2xl font-serif text-[#5C4D3C] mb-8">Send an Inquiry</h3>
+            <form className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-[#2C1F11]/80">Full Name</label>
+                  <input type="text" className="w-full p-3 rounded-lg border border-[#E8DCC4] bg-[#FDFBF7] focus:outline-none focus:border-[#8B7355] transition-colors" placeholder="John Doe" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-[#2C1F11]/80">Phone Number</label>
+                  <input type="tel" className="w-full p-3 rounded-lg border border-[#E8DCC4] bg-[#FDFBF7] focus:outline-none focus:border-[#8B7355] transition-colors" placeholder="+91 XXXXX XXXXX" />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-[#2C1F11]/80">Project Type</label>
+                <select className="w-full p-3 rounded-lg border border-[#E8DCC4] bg-[#FDFBF7] focus:outline-none focus:border-[#8B7355] transition-colors">
+                  <option>Residential Interior Execution</option>
+                  <option>Commercial Fit-out</option>
+                  <option>Civil & Structural Work</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-[#2C1F11]/80">Project Details</label>
+                <textarea rows="4" className="w-full p-3 rounded-lg border border-[#E8DCC4] bg-[#FDFBF7] focus:outline-none focus:border-[#8B7355] transition-colors" placeholder="Tell us about your space and requirements..."></textarea>
+              </div>
+              <button type="button" className="w-full bg-[#5C4D3C] hover:bg-[#2C1F11] text-white py-4 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                Submit Inquiry <Send className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+
         </div>
-      </section>
+      </div>
     </div>
   );
 };

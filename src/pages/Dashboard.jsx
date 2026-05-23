@@ -1,41 +1,51 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Activity, Clock, FileText, CheckCircle2 } from 'lucide-react';
 
 const Dashboard = () => {
   return (
-    <div className="flex flex-col w-full">
-      <section className="relative w-full px-6 py-20 lg:py-32 flex flex-col items-center justify-center overflow-hidden bg-[#FDFBF7]">
-        <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/20 mb-8">
-            <span className="text-xs font-bold text-[#B87333] tracking-widest uppercase">Dashboard</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-[#2C1F11] leading-[1.1] mb-6 font-serif">
-            Client Portal
-          </h1>
-          
-          <p className="text-[#5C4D3C] text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-sans">
-            Manage your project milestones and review structural plans.
-          </p>
-          
-          <button className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#2C1F11] text-white font-bold text-lg hover:bg-[#D4AF37] hover:text-[#2C1F11] transition-all shadow-xl shadow-[#2C1F11]/10">
-            Learn More <ArrowRight className="w-5 h-5" />
-          </button>
-        </div>
-      </section>
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2C1F11] font-sans">
+      <div className="pt-24 pb-8 px-6 max-w-7xl mx-auto">
+        <h1 className="text-3xl md:text-4xl font-serif text-[#5C4D3C] mb-2">Client Portal</h1>
+        <p className="text-[#2C1F11]/70">Track your project progress and access documents.</p>
+      </div>
 
-      <section className="w-full px-6 py-24 bg-white border-y border-[#D4AF37]/10">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex flex-col p-8 rounded-3xl bg-[#FDFBF7] border border-[#D4AF37]/20 hover:shadow-lg transition-shadow">
-                <h3 className="text-2xl font-bold text-[#2C1F11] mb-3 font-serif">Feature {item}</h3>
-                <p className="text-[#5C4D3C] leading-relaxed font-sans">A mobile-first approach to delivering high-end, premium golden-themed experiences across all viewports.</p>
+      <div className="px-6 pb-24 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          {[
+            { label: 'Project Status', value: 'In Progress', icon: Activity },
+            { label: 'Days Elapsed', value: '45 / 120', icon: Clock },
+            { label: 'Drawings Apprvd', value: '100%', icon: CheckCircle2 },
+            { label: 'Pending Bills', value: '₹0.00', icon: FileText }
+          ].map((stat, i) => (
+            <div key={i} className="bg-white p-6 rounded-xl border border-[#E8DCC4] shadow-sm">
+              <div className="flex justify-between items-start mb-4">
+                <div className="text-sm text-[#2C1F11]/60 font-medium uppercase tracking-wider">{stat.label}</div>
+                <stat.icon className="w-5 h-5 text-[#8B7355]" />
+              </div>
+              <div className="text-2xl font-serif text-[#5C4D3C]">{stat.value}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-white rounded-xl border border-[#E8DCC4] p-6 shadow-sm">
+          <h2 className="text-xl font-serif text-[#5C4D3C] mb-6">Recent Updates</h2>
+          <div className="space-y-6">
+            {[
+              { date: 'May 20, 2026', task: 'Electrical wiring completed in Master Bedroom.' },
+              { date: 'May 18, 2026', task: 'False ceiling framing started in Living Area.' },
+              { date: 'May 15, 2026', task: 'Civil modifications and debris clearance complete.' }
+            ].map((update, i) => (
+              <div key={i} className="flex gap-4 items-start pb-6 border-b border-[#E8DCC4]/50 last:border-0 last:pb-0">
+                <div className="w-2 h-2 mt-2 rounded-full bg-[#8B7355] shrink-0"></div>
+                <div>
+                  <div className="text-[#2C1F11]/80">{update.task}</div>
+                  <div className="text-sm text-[#8B7355] mt-1">{update.date}</div>
+                </div>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 };
